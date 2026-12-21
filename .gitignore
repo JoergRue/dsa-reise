@@ -20,6 +20,10 @@ ant.properties
 *_keystore
 keystore.properties
 
+# Gradle/Kotlin
+.kotlin/
+captures/
+
 # IDE-Dateien
 .idea/
 *.iml

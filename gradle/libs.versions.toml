@@ -1,0 +1,17 @@
+[versions]
+agp = "9.5.3"
+fragment = "1.9.2"
+junit = "4.13.2"
+# Übergangsweise für den Java-Stand; entfallen mit der Kotlin-Portierung des avespfade-Clients
+spring-android = "1.0.1.RELEASE"
+jackson = "2.3.2"
+
+[libraries]
+androidx-fragment = { group = "androidx.fragment", name = "fragment", version.ref = "fragment" }
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+spring-android-rest-template = { group = "org.springframework.android", name = "spring-android-rest-template", version.ref = "spring-android" }
+spring-android-core = { group = "org.springframework.android", name = "spring-android-core", version.ref = "spring-android" }
+jackson-databind = { group = "com.fasterxml.jackson.core", name = "jackson-databind", version.ref = "jackson" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
