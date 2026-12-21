@@ -18,7 +18,10 @@ Android-App (2011–2014) für das Pen-&-Paper-Rollenspiel „Das Schwarze Auge"
   - `weather/` – Klima- und Wettermodelle (WdE, WdM)
 - `src/de/joerg_ruedenauer/dsa/util/` – Hilfsklassen (`Dice`, `FixedViewFlipper`)
 - `res/`, `assets/` – Layouts (inkl. `-large`/`-xlarge`/`-land`), Menüs, Strings (Deutsch), Rohdaten in `res/raw`
-- `output/` – Screenshots und Icon (APKs sind ignoriert)
+- `output/` – Screenshots und Icons, u. a. `dsa_reise_icon_playstore.png` (512 px, für den Play Store); APKs sind ignoriert
+- Launcher-Icon (Kompass auf Holz): Adaptive Icon `res/mipmap-anydpi-v26/ic_launcher.xml` mit Vektor-Ebenen `res/drawable/ic_launcher_{background,foreground,monochrome}.xml` (Monochrom = Themed Icon ab Android 13), PNG-Fallback `res/mipmap-*/ic_launcher.png` für Android < 8
+  - Alles wird von `tools/icon/gen_icons.py` erzeugt: `python3 tools/icon/gen_icons.py res tools/icon` schreibt die drei Ebenen nach `res/drawable/` und die Vorlagen `ic_launcher_legacy.xml` (48 dp) und `ic_launcher_playstore.xml` (512 dp) nach `tools/icon/`. Die PNGs entstehen aus diesen Vorlagen (z. B. mit der Vektor-Rasterung des Android-Gradle-Plugins bei `minSdk < 21` oder dem Image Asset Studio); nach Änderungen am Skript neu erzeugen. Die Icon-Dateien nicht von Hand bearbeiten.
+  - Kompass innerhalb der sicheren Zone (Radius 33 um die Mitte des 108er-Rasters) halten.
 
 ## Wichtige Hinweise
 - **Signing-Key `dsa_keystore` liegt nur lokal und ist absichtlich nicht im Repo** (`.gitignore`). In `build.gradle` sind Passwörter leer; nie echte Passwörter einchecken, stattdessen z. B. `keystore.properties` (ignoriert) verwenden.

@@ -14,7 +14,7 @@
 
     <application
         android:backupAgent="de.joerg_ruedenauer.dsa.reise.ReiseBackupAgent"
-        android:icon="@drawable/dsareise"
+        android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name" >
         <activity
             android:name="de.joerg_ruedenauer.dsa.reise.MainActivity"
