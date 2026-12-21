@@ -20,7 +20,7 @@ DSA Reise ist ein Hilfsmittel für Spielleiter des Rollenspiels „Das Schwarze 
 - enthält **keine Werbung, keine Analyse- oder Tracking-Werkzeuge**,
 - benötigt **kein Benutzerkonto**.
 
-Alle Berechnungen finden ausschließlich auf Ihrem Gerät statt. Entfernungen zwischen Orten stammen aus einer in die App eingebauten Tabelle; die App ruft dafür keine Internetdienste auf.
+Alle Berechnungen finden ausschließlich auf Ihrem Gerät statt. Entfernungen zwischen Orten stammen aus einer in die App eingebauten Tabelle; die App ruft dafür keine Internetdienste auf. Nur wenn Sie im Menü „Datenschutz“ wählen, öffnet die App diese Datenschutzerklärung in Ihrem Browser; dabei werden die in Abschnitt 6 beschriebenen Verbindungsdaten verarbeitet.
 
 ## 3. Daten, die auf Ihrem Gerät gespeichert werden
 
@@ -50,7 +50,7 @@ Google stellt Entwicklern über die Google Play Console zusammengefasste, nicht 
 
 ## 6. Abruf dieser Datenschutzerklärung im Internet
 
-Diese Datenschutzerklärung ist unter <https://joergrue.github.io/dsa-reise/datenschutzerklaerung> abrufbar, etwa über den Link im Google Play Store. Den Abruf führt Ihr Browser durch; die App ist daran nicht beteiligt.
+Der Menüeintrag „Datenschutz“ öffnet diese Datenschutzerklärung unter <https://joergrue.github.io/dsa-reise/datenschutzerklaerung> in Ihrem Browser. Die App selbst baut dabei keine Verbindung auf und überträgt keine Daten; den Abruf führt Ihr Browser durch. Dasselbe gilt, wenn Sie die Seite auf anderem Weg aufrufen, etwa über den Link im Google Play Store.
 
 Die Seite wird über **GitHub Pages** bereitgestellt, einen Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf verarbeitet GitHub technisch notwendige Verbindungsdaten, insbesondere Ihre IP-Adresse, Datum und Uhrzeit des Abrufs, die aufgerufene Seite und Angaben Ihres Browsers. Nach eigenen Angaben protokolliert GitHub die IP-Adressen der Besucher von GitHub-Pages-Seiten und speichert sie aus Sicherheitsgründen, auch wenn Sie kein GitHub-Konto haben. Näheres finden Sie in der Datenschutzerklärung von GitHub: <https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement>.
 

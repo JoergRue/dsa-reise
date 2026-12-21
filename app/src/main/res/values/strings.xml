@@ -89,6 +89,9 @@
     <string name="copyright2">Jörg Rüdenauer 2012</string>
     <string name="copyright1">Copyright ©</string>
     <string name="About">Über ...</string>
+    <string name="privacy">Datenschutz</string>
+    <string name="privacy_url" translatable="false">https://joergrue.github.io/dsa-reise/datenschutzerklaerung</string>
+    <string name="no_browser">Kein Browser gefunden, um die Seite zu öffnen.</string>
     <string name="Events">Ereignisse</string>
     <string name="Notes">Ereignisse</string>
     <string name="RandomEvents">Zufallsereignisse: </string>

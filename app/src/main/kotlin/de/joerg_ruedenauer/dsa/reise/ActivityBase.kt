@@ -3,6 +3,7 @@ package de.joerg_ruedenauer.dsa.reise
 import android.app.Dialog
 import android.app.SearchManager
 import android.app.backup.BackupManager
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.SharedPreferences
 import android.gesture.GestureLibraries
@@ -14,6 +15,8 @@ import android.view.MenuItem
 import android.widget.Button
 import android.widget.ImageButton
 import android.widget.SearchView
+import android.widget.Toast
+import androidx.core.net.toUri
 import androidx.fragment.app.FragmentActivity
 import de.joerg_ruedenauer.dsa.reise.events.Events
 import de.joerg_ruedenauer.dsa.reise.groups.Groups
@@ -99,12 +102,24 @@ abstract class ActivityBase :
             R.id.calendarMenuItem -> switchToPart(CALENDAR_VIEW)
             R.id.timesMenuItem -> switchToPart(TIMES_VIEW)
             R.id.aboutMenuItem -> showAboutDialog()
+            R.id.privacyMenuItem -> openPrivacyPolicy()
             R.id.searchMenuItem -> onSearchRequested()
             R.id.exitMenuItem -> finish()
             R.id.prefsMenuItem -> startActivity(Intent(this, SettingsActivity::class.java))
             R.id.groupsMenuItem -> startActivity(Intent(this, GroupActivity::class.java))
         }
         return super.onOptionsItemSelected(item)
+    }
+
+    /** Öffnet die Datenschutzerklärung im Browser (die App selbst hat keinen Internetzugriff). */
+    private fun openPrivacyPolicy() {
+        val intent = Intent(Intent.ACTION_VIEW, getString(R.string.privacy_url).toUri())
+            .addCategory(Intent.CATEGORY_BROWSABLE)
+        try {
+            startActivity(intent)
+        } catch (_: ActivityNotFoundException) {
+            Toast.makeText(this, R.string.no_browser, Toast.LENGTH_LONG).show()
+        }
     }
 
     private fun showAboutDialog() {
