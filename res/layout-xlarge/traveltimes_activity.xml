@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/LinearLayout1"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:gravity="top"
+    android:orientation="vertical" >
+
+    <fragment
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:name="de.joerg_ruedenauer.dsa.reise.traveltimes.TimesFragment"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:id="@+id/times_fragment"
+        tools:layout="@layout/traveltimes"
+        android:layout_weight="1">
+        <!-- Preview: layout=@layout/control -->
+    </fragment>
+
+    <fragment
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:name="de.joerg_ruedenauer.dsa.reise.traveltimes.StagesFragment"
+        android:layout_width="match_parent"
+        android:layout_height="500dp"
+        android:id="@+id/stages_fragment"
+        tools:layout="@layout/stages">
+        <!-- Preview: layout=@layout/control -->
+    </fragment>
+
+</LinearLayout>

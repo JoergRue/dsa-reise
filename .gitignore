@@ -1,0 +1,42 @@
+# Build-Ausgaben (Eclipse/ADT, Gradle)
+bin/
+gen/
+build/
+out/
+.gradle/
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+
+# Lokale Konfiguration
+local.properties
+ant.properties
+
+# Signing-Schlüssel und Zugangsdaten niemals einchecken
+*.keystore
+*.jks
+*_keystore
+keystore.properties
+
+# IDE-Dateien
+.idea/
+*.iml
+.settings/
+.classpath
+.project
+.externalNativeBuild/
+.cxx/
+
+# Subversion (Altlast)
+.svn/
+
+# Logs, Betriebssystem
+*.log
+.DS_Store
+Thumbs.db
+*~
+
+# Gradle-Wrapper-JAR wird bewusst mit eingecheckt
+!gradle/wrapper/gradle-wrapper.jar

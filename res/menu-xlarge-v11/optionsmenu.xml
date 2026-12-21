@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android" >
+    <item android:id="@+id/eventsMenuItem" android:showAsAction="ifRoom" android:title="@string/Events"></item><item android:id="@+id/weatherMenuItem" android:showAsAction="ifRoom" android:title="@string/weather"></item><item android:id="@+id/calendarMenuItem" android:showAsAction="ifRoom" android:title="@string/calendar"></item><item android:id="@+id/timesMenuItem" android:showAsAction="ifRoom" android:title="@string/traveltime"></item><item android:id="@+id/searchMenuItem" android:showAsAction="ifRoom" android:title="@string/search" android:icon="@drawable/ic_action_search" android:actionViewClass="android.widget.SearchView"></item>
+    <item android:id="@+id/groupsMenuItem" android:showAsAction="never" android:title="@string/groups" android:icon="@drawable/ic_menu_allfriends"></item><item android:id="@+id/prefsMenuItem" android:icon="@drawable/ic_menu_preferences" android:title="@string/preferences" android:showAsAction="never"></item><item android:id="@+id/aboutMenuItem" android:title="@string/About" android:showAsAction="never"></item>
+    <item android:id="@+id/exitMenuItem" android:showAsAction="never" android:title="@string/exit"></item>
+    
+    
+    
+    
+    
+     
+
+</menu>

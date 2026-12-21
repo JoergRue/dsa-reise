@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android" >
+    <item android:id="@+id/searchMenuItem" android:showAsAction="ifRoom" android:title="@string/search" android:icon="@drawable/ic_menu_search" android:actionViewClass="android.widget.SearchView"></item>
+    <item android:id="@+id/groupsMenuItem" android:title="@string/groups" android:icon="@drawable/ic_menu_allfriends"></item><item android:id="@+id/prefsMenuItem" android:icon="@drawable/ic_menu_preferences" android:title="@string/preferences"></item><item android:id="@+id/aboutMenuItem" android:title="@string/About" android:icon="@drawable/ic_menu_info_details"></item>
+    <item android:id="@+id/exitMenuItem" android:title="@string/exit" android:icon="@drawable/ic_menu_close_clear_cancel"></item>
+    
+    
+    
+
+</menu>
