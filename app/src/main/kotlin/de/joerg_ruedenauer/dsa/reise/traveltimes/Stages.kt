@@ -18,6 +18,18 @@ object Stages {
         if (stage.id >= nextId) nextId = stage.id + 1
     }
 
+    /** Ersetzt [old] an seiner Stelle durch [replacements]; fehlt [old], werden sie angehängt. */
+    fun replaceStage(old: Stage, replacements: List<Stage>) {
+        val index = stages.indexOf(old)
+        if (index >= 0) {
+            stages.removeAt(index)
+            stages.addAll(index, replacements)
+        } else {
+            stages.addAll(replacements)
+        }
+        replacements.forEach { if (it.id >= nextId) nextId = it.id + 1 }
+    }
+
     fun removeStage(stage: Stage) {
         stages.remove(stage)
     }

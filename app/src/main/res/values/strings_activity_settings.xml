@@ -16,4 +16,52 @@
         <item>1</item>
     </string-array>
 
+    <string name="pref_header_routing">Routensuche (avesmaps.de)</string>
+
+    <string name="pref_title_allow_land">Landwege erlaubt</string>
+    <string name="pref_title_allow_river">Flüsse / Seen erlaubt</string>
+    <string name="pref_title_allow_sea">Seewege erlaubt</string>
+
+    <string name="pref_title_land_movement">Fortbewegung an Land</string>
+    <string-array name="pref_land_movement_titles">
+        <item>Fußmarsch</item>
+        <item>Wanderritt</item>
+    </string-array>
+    <string-array name="pref_land_movement_values">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+
+    <string name="pref_title_river_movement">Fortbewegung auf Flüssen / Seen</string>
+    <string-array name="pref_river_movement_titles">
+        <item>Kahn</item>
+        <item>Segler</item>
+        <item>Galeere</item>
+        <item>Ruderboot</item>
+    </string-array>
+    <string-array name="pref_river_movement_values">
+        <item>0</item>
+        <item>2</item>
+        <item>4</item>
+        <item>6</item>
+    </string-array>
+
+    <string name="pref_title_sea_movement">Fortbewegung übers Meer</string>
+    <string-array name="pref_sea_movement_titles">
+        <item>Lastensegler</item>
+        <item>Schnellsegler 12h</item>
+        <item>Schnellsegler 24h</item>
+        <item>Galeere</item>
+        <item>Galeere, eilig</item>
+        <item>Kurierdromone</item>
+    </string-array>
+    <string-array name="pref_sea_movement_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+    </string-array>
+
 </resources>

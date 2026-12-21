@@ -47,16 +47,14 @@
         android:layout_marginLeft="10dp"
         android:layout_below="@id/textView2" />
 
-    <!-- Routenberechnung über avespfade.de: Dienst abgeschaltet, Knopf ausgeblendet und ohne Funktion. -->
-    <ImageButton
-        android:id="@+id/avesPfadeButton"
+    <Button
+        android:id="@+id/avesmapsButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:contentDescription="@string/avesPfade"
-        android:src="@drawable/avespfade"
-        android:visibility="gone"
+        android:text="@string/avesmaps"
         android:layout_margin="5dp"
         android:layout_alignParentLeft="true"
+        android:layout_marginLeft="10dp"
         android:layout_below="@id/endpointTextView"
         />
 
@@ -69,7 +67,7 @@
         android:layout_margin="5dp"
         android:layout_alignParentLeft="true"
         android:layout_marginLeft="10dp"
-        android:layout_below="@id/endpointTextView"/>
+        android:layout_below="@id/avesmapsButton"/>
 
     <EditText
         android:id="@+id/distanceEdit"

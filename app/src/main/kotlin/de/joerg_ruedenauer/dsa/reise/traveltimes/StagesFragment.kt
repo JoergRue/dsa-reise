@@ -72,9 +72,8 @@ class StagesFragment : Fragment() {
         distanceLauncher.launch(intent)
     }
 
-    private fun distanceResult(result: ActivityResult) {
-        val data = result.data
-        if (result.resultCode != Activity.RESULT_OK || data == null) return
+    /** Übernimmt Start, Ziel und Entfernung in die aktive bzw. eine neue Etappe. */
+    private fun applyDistance(data: Intent) {
         val firstPoint = data.getStringExtra(DistancesActivity.START_POINT).orEmpty()
         val secondPoint = data.getStringExtra(DistancesActivity.END_POINT).orEmpty()
         val stage = Stages.activeStage
@@ -97,6 +96,20 @@ class StagesFragment : Fragment() {
             stage.start = firstPoint
             stage.end = secondPoint
             stage.miles = distance
+        }
+    }
+
+    private fun distanceResult(result: ActivityResult) {
+        val data = result.data
+        if (result.resultCode != Activity.RESULT_OK || data == null) return
+        val routeStages = DistancesActivity.getStages(data)
+        if (routeStages != null) {
+            // Route von avesmaps.de: ersetzt die aktive Etappe an ihrer Stelle bzw. wird angehängt
+            if (addStageAfterDialog) routeStages.forEach(Stages::addStage)
+            else Stages.replaceStage(Stages.activeStage, routeStages)
+            Stages.activeStage = routeStages.first()
+        } else {
+            applyDistance(data)
         }
         addStageAfterDialog = false
         storeStages()

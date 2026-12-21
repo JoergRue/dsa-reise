@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- nur für die Routensuche über avesmaps.de -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:backupAgent="de.joerg_ruedenauer.dsa.reise.ReiseBackupAgent"
         android:icon="@mipmap/ic_launcher"

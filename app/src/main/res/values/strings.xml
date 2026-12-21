@@ -122,6 +122,6 @@
     <string name="stages">Etappen</string>
     <string name="distance">Distanz:</string>
     <string name="miles">Meilen</string>
-    <string name="avesPfade">Über avespfade.de bestimmen</string>
+    <string name="avesmaps">Route über avesmaps.de bestimmen</string>
 
 </resources>

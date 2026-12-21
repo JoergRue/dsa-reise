@@ -66,4 +66,5 @@ dependencies {
     implementation(libs.androidx.core)
     implementation(libs.androidx.fragment)
     testImplementation(libs.junit)
+    testImplementation(libs.json)
 }

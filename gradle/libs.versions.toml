@@ -3,11 +3,14 @@ agp = "9.5.3"
 core = "1.13.1"
 fragment = "1.9.2"
 junit = "4.13.2"
+json = "20261213"
 
 [libraries]
 androidx-core = { group = "androidx.core", name = "core-ktx", version.ref = "core" }
 androidx-fragment = { group = "androidx.fragment", name = "fragment-ktx", version.ref = "fragment" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
+# org.json ist in Android enthalten, in JVM-Tests aber nur ein Stub
+json = { group = "org.json", name = "json", version.ref = "json" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
