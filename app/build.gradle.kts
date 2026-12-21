@@ -57,21 +57,13 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    packaging {
-        resources {
-            excludes += listOf("META-INF/notice.txt", "META-INF/license.txt", "META-INF/LICENSE", "META-INF/NOTICE")
-        }
-    }
-
     lint {
         lintConfig = file("lint.xml")
     }
 }
 
 dependencies {
+    implementation(libs.androidx.core)
     implementation(libs.androidx.fragment)
-    implementation(libs.spring.android.rest.template)
-    implementation(libs.spring.android.core)
-    implementation(libs.jackson.databind)
     testImplementation(libs.junit)
 }

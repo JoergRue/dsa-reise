@@ -1,36 +1,45 @@
 # DSA Reise
 
-Android-App (2011–2014) für das Pen-&-Paper-Rollenspiel „Das Schwarze Auge" (DSA): Reisezeiten und Etappen berechnen, Gruppen verwalten, Datumsrechnung nach verschiedenen aventurischen Kalendern, Wetter/Klima, Feiertage und Zufallsereignisse. Wegberechnung über den Webdienst avespfade.de.
+Android-App (ursprünglich 2011–2014) für das Pen-&-Paper-Rollenspiel „Das Schwarze Auge" (DSA): Reisezeiten und Etappen berechnen, Gruppen verwalten, Datumsrechnung nach verschiedenen aventurischen Kalendern, Wetter/Klima, Feiertage und Zufallsereignisse. Wegberechnung über den (inzwischen abgeschalteten) Webdienst avespfade.de.
 
-## Stand der Technik (alt!)
-- Sprache: **Java** (kein Kotlin), Package-Basis `de.joerg_ruedenauer.dsa`, Manifest-Package `dsa.suite.reise`
-- Build: **Gradle 1.11 / Android-Gradle-Plugin 0.9.x**, `compileSdkVersion 19`, `buildToolsVersion 19.0.3`, minSdk 7, targetSdk 14
-- Abhängigkeiten: spring-android-rest-template 1.0.1, Jackson 2.3.2, appcompat-v7, support-v4
-- Ursprünglich in Android Studio 0.4 (Windows) bzw. Eclipse/ADT entwickelt; `.idea/`, `.classpath`, `.project` sind bewusst nicht im Repo.
-- Der Build funktioniert mit aktuellen Android-Studio-/Gradle-Versionen **nicht ohne Migration** (altes `android`-Plugin, `compile`-Konfiguration, `instrumentTest`, flaches Layout mit `src/` + `res/` im Projektroot, kein `src/main`). Eine Modernisierung (AGP, `src/main`-Struktur, AndroidX, https, ggf. Kotlin) ist ein eigenes Vorhaben.
+## Technik
+- Sprache: **Kotlin** (2026 aus Java portiert), Package-Basis `de.joerg_ruedenauer.dsa`, `namespace`/`applicationId` `dsa.suite.reise` (darf sich nicht ändern, sonst kein Update bestehender Installationen)
+- Build: Gradle-Wrapper mit Kotlin-DSL und Version-Catalog (`gradle/libs.versions.toml`), Android-Gradle-Plugin mit eingebautem Kotlin, `compileSdk`/`targetSdk` 37, **minSdk 23**, Java 17
+- Abhängigkeiten nur AndroidX `core-ktx` und `fragment-ktx` (Spring/Jackson entfernt; Netzwerk über `HttpURLConnection` + `org.json`), Tests mit JUnit 4
+- UI bewusst noch im alten Stil (Framework-Activities, `PreferenceActivity`, `ListActivity`, `ProgressDialog`); deshalb gezielte `@file:Suppress("DEPRECATION", …)` mit Begründung in `SearchResultActivity`, `SettingsActivity`, `DistancesActivity`
+- Edge-to-Edge (ab targetSdk 35 Pflicht): jede Activity ruft nach `setContentView` `applySystemBarInsets()` aus `util/SystemBars.kt` auf (in `ActivityBase` über `onContentChanged`)
 
 ## Struktur
-- `src/de/joerg_ruedenauer/dsa/reise/` – Activities/Fragments (`MainActivity`, `TimesActivity`, `StagesActivity`, `DistancesActivity`, `GroupActivity`, `SearchResultActivity`, `SettingsActivity`), `State`, Backup (`ReiseBackupAgent`)
-  - `avespfade/` – REST-Client für avespfade.de (`Service`, `Route`, `Strecken`, …)
-  - `dates/` – Kalender-Berechnung (Standard, Thorwal, Novadi, Gjalsker)
-  - `events/` – Feiertage und Zufallsereignisse
-  - `groups/`, `traveltimes/` – Gruppen- und Etappen-Logik samt Storage
+- `app/src/main/kotlin/de/joerg_ruedenauer/dsa/reise/` – Activities/Fragments (`MainActivity`/`MainFragment`, `GroupActivity`, `SearchResultActivity`, `SettingsActivity`), `ActivityBase`, `State`, `SuggestionProvider`, Backup (`ReiseBackupAgent`)
+  - `avespfade/` – Client für avespfade.de (`Service`, `KnownPoints`, `Model`)
+  - `dates/` – Kalender-Berechnung (Standard, Thorwal, Novadi, Gjalsker), Wochentage/Mondphasen
+  - `events/` – Ereignis-Datenbank (SQLite, Hintergrund-Executor), Feiertage, Zufallsereignisse
+  - `groups/`, `traveltimes/` – Gruppen, Etappen, Reisezeiten (`Times`), Distanztabelle (`Distances`) samt Storage
   - `weather/` – Klima- und Wettermodelle (WdE, WdM)
-- `src/de/joerg_ruedenauer/dsa/util/` – Hilfsklassen (`Dice`, `FixedViewFlipper`)
-- `res/`, `assets/` – Layouts (inkl. `-large`/`-xlarge`/`-land`), Menüs, Strings (Deutsch), Rohdaten in `res/raw`
+- `app/src/main/kotlin/de/joerg_ruedenauer/dsa/util/` – Hilfsklassen (`Dice`, `FixedViewFlipper`, `SystemBars`, `Preferences`)
+- `app/src/main/res/` – Layouts (inkl. `-large`/`-xlarge`/`-land`), Menüs, Strings (Deutsch), Rohdaten in `res/raw`
+- `app/src/test/` – Unit-Tests (siehe unten), Referenzdaten in `app/src/test/resources`
 - `output/` – Screenshots und Icons, u. a. `dsa_reise_icon_playstore.png` (512 px, für den Play Store); APKs sind ignoriert
-- Launcher-Icon (Kompass auf Holz): Adaptive Icon `res/mipmap-anydpi-v26/ic_launcher.xml` mit Vektor-Ebenen `res/drawable/ic_launcher_{background,foreground,monochrome}.xml` (Monochrom = Themed Icon ab Android 13), PNG-Fallback `res/mipmap-*/ic_launcher.png` für Android < 8
-  - Alles wird von `tools/icon/gen_icons.py` erzeugt: `python3 tools/icon/gen_icons.py res tools/icon` schreibt die drei Ebenen nach `res/drawable/` und die Vorlagen `ic_launcher_legacy.xml` (48 dp) und `ic_launcher_playstore.xml` (512 dp) nach `tools/icon/`. Die PNGs entstehen aus diesen Vorlagen (z. B. mit der Vektor-Rasterung des Android-Gradle-Plugins bei `minSdk < 21` oder dem Image Asset Studio); nach Änderungen am Skript neu erzeugen. Die Icon-Dateien nicht von Hand bearbeiten.
+- Launcher-Icon (Kompass auf Holz): Adaptive Icon `app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml` mit Vektor-Ebenen `app/src/main/res/drawable/ic_launcher_{background,foreground,monochrome}.xml` (Monochrom = Themed Icon ab Android 13), PNG-Fallback `mipmap-*/ic_launcher.png`
+  - Alles wird von `tools/icon/gen_icons.py` erzeugt: `python3 tools/icon/gen_icons.py app/src/main/res tools/icon` schreibt die drei Ebenen nach `res/drawable/` und die Vorlagen `ic_launcher_legacy.xml` (48 dp) und `ic_launcher_playstore.xml` (512 dp) nach `tools/icon/`. Die PNGs entstehen aus diesen Vorlagen (z. B. Image Asset Studio); nach Änderungen am Skript neu erzeugen. Die Icon-Dateien nicht von Hand bearbeiten.
   - Kompass innerhalb der sicheren Zone (Radius 33 um die Mitte des 108er-Rasters) halten.
 
 ## Wichtige Hinweise
-- **Signing-Key `dsa_keystore` liegt nur lokal und ist absichtlich nicht im Repo** (`.gitignore`). In `build.gradle` sind Passwörter leer; nie echte Passwörter einchecken, stattdessen z. B. `keystore.properties` (ignoriert) verwenden.
-- `local.properties` (SDK-Pfad, enthielt einen Windows-Pfad) ist ignoriert und muss lokal neu erzeugt werden (`sdk.dir=$HOME/Android/Sdk`).
-- Der Webdienst ist per `http://` angebunden (`avespfade/Service.java`); heutige Android-Versionen blockieren Klartext-Verkehr standardmäßig – bei Modernisierung auf https bzw. `networkSecurityConfig` achten. Ob der Dienst noch erreichbar ist, ist ungeprüft.
+- **Signing-Key `dsa_keystore` liegt nur lokal und ist absichtlich nicht im Repo** (`.gitignore`). Release-Signing liest `keystore.properties` im Projektroot (ignoriert; Format siehe Kommentar in `app/build.gradle.kts`). Nie Passwörter einchecken.
+- `local.properties` (`sdk.dir=$HOME/Android/Sdk`) ist ignoriert und muss lokal existieren.
+- Gespeicherte Daten bestehender Installationen müssen lesbar bleiben: Preference-Schlüssel, Preference-Dateinamen (hängen an den Activity-Klassennamen, `getPreferences`) und die Ereignis-Datenbank nicht umbenennen. `StageStorage` migriert zusätzlich Alt-Daten der Version 1.0.
+- avespfade.de ist abgeschaltet (Nachfolger: avesmaps.de, andere Schnittstelle); die Etappen-Berechnung fällt dann auf die eingebaute Distanztabelle bzw. manuelle Eingabe zurück. Der Client-Code ist erhalten, wird aber nicht getestet.
 - Die Historie lag in Subversion (`.svn` wurde nicht übernommen); die Git-Historie beginnt mit dem initialen Commit.
-- UI-Texte und Domänenbegriffe sind Deutsch; beibehalten.
+- UI-Texte, Kommentare und Domänenbegriffe sind Deutsch; beibehalten.
 
-## Build & Test (nach Migration)
-- `./gradlew assembleDebug` – Debug-APK
-- `./gradlew lint` – Lint
-- Aktuell existieren keine Tests.
+## Build & Test
+Das System-JDK hat kein `javac`; das JDK von Android Studio verwenden. `gradlew` hat kein Ausführungsrecht, daher über `bash` starten:
+- `export JAVA_HOME=/snap/android-studio/current/jbr`
+- `bash ./gradlew assembleDebug` – Debug-APK
+- `bash ./gradlew testDebugUnitTest` – Unit-Tests (JVM, ohne Gerät)
+- `bash ./gradlew lintDebug` – Lint (viele Warnungen stammen aus den alten Layouts)
+
+Tests: Die Fachlogik (Kalender, Feiertage, Reisezeiten, Distanzen, Wetter, Storage) wird gegen Referenzdaten geprüft, die aus der ursprünglichen Java-Fassung (Commit `f90e8cb`) erzeugt wurden (`app/src/test/resources/README.md`). Wetter wird über einen injizierbaren Würfel (`Dice.source`) deterministisch getestet. `FakePreferences` ersetzt `SharedPreferences` in Tests.
+
+## Bekannte Altlasten
+- Die Datums-Spinner melden programmatische Änderungen verzögert, wenn `listen` schon wieder `true` ist. Dadurch wird beim App-Start das Wetter neu gewürfelt und die Datums-Historie (Zurück-Taste) bekommt doppelte Einträge. Das Verhalten stammt aus der Java-Fassung und wurde bei der Portierung bewusst beibehalten.
