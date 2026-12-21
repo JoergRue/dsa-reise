@@ -1,17 +1,16 @@
 # DSA Reise
 
-Android-App (ursprünglich 2011–2014) für das Pen-&-Paper-Rollenspiel „Das Schwarze Auge" (DSA): Reisezeiten und Etappen berechnen, Gruppen verwalten, Datumsrechnung nach verschiedenen aventurischen Kalendern, Wetter/Klima, Feiertage und Zufallsereignisse. Wegberechnung über den (inzwischen abgeschalteten) Webdienst avespfade.de.
+Android-App (ursprünglich 2011–2014) für das Pen-&-Paper-Rollenspiel „Das Schwarze Auge" (DSA): Reisezeiten und Etappen berechnen, Gruppen verwalten, Datumsrechnung nach verschiedenen aventurischen Kalendern, Wetter/Klima, Feiertage und Zufallsereignisse. Entfernungen kommen aus einer eingebauten Distanztabelle; die App nutzt kein Netzwerk.
 
 ## Technik
 - Sprache: **Kotlin** (2026 aus Java portiert), Package-Basis `de.joerg_ruedenauer.dsa`, `namespace`/`applicationId` `dsa.suite.reise` (darf sich nicht ändern, sonst kein Update bestehender Installationen)
 - Build: Gradle-Wrapper mit Kotlin-DSL und Version-Catalog (`gradle/libs.versions.toml`), Android-Gradle-Plugin mit eingebautem Kotlin, `compileSdk`/`targetSdk` 37, **minSdk 23**, Java 17
-- Abhängigkeiten nur AndroidX `core-ktx` und `fragment-ktx` (Spring/Jackson entfernt; Netzwerk über `HttpURLConnection` + `org.json`), Tests mit JUnit 4
+- Abhängigkeiten nur AndroidX `core-ktx` und `fragment-ktx` (Spring/Jackson entfernt), Tests mit JUnit 4
 - UI bewusst noch im alten Stil (Framework-Activities, `PreferenceActivity`, `ListActivity`, `ProgressDialog`); deshalb gezielte `@file:Suppress("DEPRECATION", …)` mit Begründung in `SearchResultActivity`, `SettingsActivity`, `DistancesActivity`
 - Edge-to-Edge (ab targetSdk 35 Pflicht): jede Activity ruft nach `setContentView` `applySystemBarInsets()` aus `util/SystemBars.kt` auf (in `ActivityBase` über `onContentChanged`)
 
 ## Struktur
 - `app/src/main/kotlin/de/joerg_ruedenauer/dsa/reise/` – Activities/Fragments (`MainActivity`/`MainFragment`, `GroupActivity`, `SearchResultActivity`, `SettingsActivity`), `ActivityBase`, `State`, `SuggestionProvider`, Backup (`ReiseBackupAgent`)
-  - `avespfade/` – Client für avespfade.de (`Service`, `KnownPoints`, `Model`)
   - `dates/` – Kalender-Berechnung (Standard, Thorwal, Novadi, Gjalsker), Wochentage/Mondphasen
   - `events/` – Ereignis-Datenbank (SQLite, Hintergrund-Executor), Feiertage, Zufallsereignisse
   - `groups/`, `traveltimes/` – Gruppen, Etappen, Reisezeiten (`Times`), Distanztabelle (`Distances`) samt Storage
@@ -28,7 +27,7 @@ Android-App (ursprünglich 2011–2014) für das Pen-&-Paper-Rollenspiel „Das 
 - **Signing-Key `dsa_keystore` liegt nur lokal und ist absichtlich nicht im Repo** (`.gitignore`). Release-Signing liest `keystore.properties` im Projektroot (ignoriert; Format siehe Kommentar in `app/build.gradle.kts`). Nie Passwörter einchecken.
 - `local.properties` (`sdk.dir=$HOME/Android/Sdk`) ist ignoriert und muss lokal existieren.
 - Gespeicherte Daten bestehender Installationen müssen lesbar bleiben: Preference-Schlüssel, Preference-Dateinamen (hängen an den Activity-Klassennamen, `getPreferences`) und die Ereignis-Datenbank nicht umbenennen. `StageStorage` migriert zusätzlich Alt-Daten der Version 1.0.
-- avespfade.de ist abgeschaltet (Nachfolger: avesmaps.de, andere Schnittstelle); die Etappen-Berechnung fällt dann auf die eingebaute Distanztabelle bzw. manuelle Eingabe zurück. Der Client-Code ist erhalten, wird aber nicht getestet.
+- Die Routenberechnung über avespfade.de ist entfernt (Dienst abgeschaltet; Nachfolger avesmaps.de mit anderer Schnittstelle). Übrig sind nur der ausgeblendete Knopf `avesPfadeButton` in `layout/distances.xml` samt Icon `drawable-*/avespfade.png` und Text `avesPfade`, falls eine neue Anbindung kommt. Ortsvorschläge und Entfernungen liefert `traveltimes/Distances`; die App hat keine `INTERNET`-Berechtigung. Alte Preference-Werte (`allow_land`, `land_movement` usw.) können in bestehenden Installationen noch liegen und werden ignoriert.
 - Die Historie lag in Subversion (`.svn` wurde nicht übernommen); die Git-Historie beginnt mit dem initialen Commit.
 - UI-Texte, Kommentare und Domänenbegriffe sind Deutsch; beibehalten.
 

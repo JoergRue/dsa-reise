@@ -75,36 +75,28 @@ class StagesFragment : Fragment() {
     private fun distanceResult(result: ActivityResult) {
         val data = result.data
         if (result.resultCode != Activity.RESULT_OK || data == null) return
-        val newStages = DistancesActivity.getStages(data)
-        if (newStages != null) {
-            // Route mit mehreren Etappen ersetzt die aktive Etappe bzw. wird angehängt
-            if (!addStageAfterDialog) Stages.removeStage(Stages.activeStage)
-            newStages.forEach(Stages::addStage)
-            Stages.activeStage = newStages.first()
+        val firstPoint = data.getStringExtra(DistancesActivity.START_POINT).orEmpty()
+        val secondPoint = data.getStringExtra(DistancesActivity.END_POINT).orEmpty()
+        val stage = Stages.activeStage
+        var distance = data.getIntExtra(DistancesActivity.DISTANCE, 0)
+        if (distance == 0) {
+            // bekannte Orte: Entfernung aus der Tabelle
+            val points = Distances.getPoints(stage.travelMode)
+            val first = points.indexOf(firstPoint)
+            val second = points.indexOf(secondPoint)
+            if (first >= 0 && second >= 0) distance = Distances().getMiles(stage.travelMode, first, second)
+        }
+        if (addStageAfterDialog) {
+            val newStage = Stage(
+                Stages.nextId, stage.travelMode, stage.terrain, stage.wayOrShip, stage.weatherOrTool,
+                firstPoint, secondPoint, distance,
+            )
+            Stages.addStage(newStage)
+            Stages.activeStage = newStage
         } else {
-            val firstPoint = data.getStringExtra(DistancesActivity.START_POINT).orEmpty()
-            val secondPoint = data.getStringExtra(DistancesActivity.END_POINT).orEmpty()
-            val stage = Stages.activeStage
-            var distance = data.getIntExtra(DistancesActivity.DISTANCE, 0)
-            if (distance == 0) {
-                // bekannte Orte: Entfernung aus der Tabelle
-                val points = Distances.getPoints(stage.travelMode)
-                val first = points.indexOf(firstPoint)
-                val second = points.indexOf(secondPoint)
-                if (first >= 0 && second >= 0) distance = Distances().getMiles(stage.travelMode, first, second)
-            }
-            if (addStageAfterDialog) {
-                val newStage = Stage(
-                    Stages.nextId, stage.travelMode, stage.terrain, stage.wayOrShip, stage.weatherOrTool,
-                    firstPoint, secondPoint, distance,
-                )
-                Stages.addStage(newStage)
-                Stages.activeStage = newStage
-            } else {
-                stage.start = firstPoint
-                stage.end = secondPoint
-                stage.miles = distance
-            }
+            stage.start = firstPoint
+            stage.end = secondPoint
+            stage.miles = distance
         }
         addStageAfterDialog = false
         storeStages()
