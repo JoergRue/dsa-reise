@@ -421,6 +421,17 @@ class MainFragment : Fragment() {
             Toast.makeText(activity, "Ungültiges Datum!", Toast.LENGTH_LONG).show()
             return false
         }
+        // Spinner melden auch programmatische Auswahl (z. B. aus updateDateInputs), aber erst verzögert,
+        // wenn listen schon wieder true ist. Ohne echte Datumsänderung daher weder Historie noch Wetter anfassen.
+        val current = State.date
+        if (date.day == current.day && date.month == current.month && date.year == current.year) {
+            if (inputCalc != State.inputCalc) {
+                State.inputCalc = inputCalc
+                mainActivity.saveDate()
+                dateChanged()
+            }
+            return true
+        }
         State.setDate(date, true)
         State.inputCalc = inputCalc
         State.lastWeather = null

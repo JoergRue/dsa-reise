@@ -41,5 +41,6 @@ Das System-JDK hat kein `javac`; das JDK von Android Studio verwenden. `gradlew`
 
 Tests: Die Fachlogik (Kalender, Feiertage, Reisezeiten, Distanzen, Wetter, Storage) wird gegen Referenzdaten geprüft, die aus der ursprünglichen Java-Fassung (Commit `f90e8cb`) erzeugt wurden (`app/src/test/resources/README.md`). Wetter wird über einen injizierbaren Würfel (`Dice.source`) deterministisch getestet. `FakePreferences` ersetzt `SharedPreferences` in Tests.
 
-## Bekannte Altlasten
-- Die Datums-Spinner melden programmatische Änderungen verzögert, wenn `listen` schon wieder `true` ist. Dadurch wird beim App-Start das Wetter neu gewürfelt und die Datums-Historie (Zurück-Taste) bekommt doppelte Einträge. Das Verhalten stammt aus der Java-Fassung und wurde bei der Portierung bewusst beibehalten.
+## Fallstricke
+- Spinner melden programmatische Auswahl (`setSelection`) verzögert, wenn `listen` in `MainFragment` schon wieder `true` ist. `parseDate` ignoriert deshalb Meldungen ohne echte Datumsänderung; sonst würde das Wetter bei jedem Start neu gewürfelt und die Datums-Historie bekäme doppelte Einträge.
+- Die Datums-Historie (Zurück-Taste in `MainActivity`) speichert nur Sprünge (Sucheintrag, manuelle Eingabe, Ankunft aus der Reisezeit), nicht „+“/„−“.
